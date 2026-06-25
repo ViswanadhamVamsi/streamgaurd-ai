@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StreamGuard RawEvent Schema",
+  "description": "Universal schema for all source events entering the StreamGuard pipeline",
+  "type": "object",
+  "required": ["id", "source", "topic", "timestamp", "schema_version", "payload"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event identifier (UUID v4)"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["ERP", "CRM", "IoT", "API", "Database", "Unknown"],
+      "description": "Source system that generated this event"
+    },
+    "topic": {
+      "type": "string",
+      "description": "Kafka topic this event was published to"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 event timestamp"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the event schema"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Source-specific event payload",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

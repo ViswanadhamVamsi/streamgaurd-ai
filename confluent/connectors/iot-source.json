@@ -1,0 +1,20 @@
+{
+  "name": "streamguard-iot-source",
+  "config": {
+    "connector.class": "io.confluent.connect.mqtt.MqttSourceConnector",
+    "confluent.topic.bootstrap.servers": "${CONFLUENT_BOOTSTRAP_SERVERS}",
+    "confluent.topic.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username='${CONFLUENT_API_KEY}' password='${CONFLUENT_API_SECRET}';",
+    "confluent.topic.security.protocol": "SASL_SSL",
+    "confluent.topic.sasl.mechanism": "PLAIN",
+    "mqtt.server.uri": "tcp://iot-broker:1883",
+    "mqtt.topics": "sensors/#,devices/+/telemetry",
+    "kafka.topic": "raw-events",
+    "transforms": "addSource",
+    "transforms.addSource.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.addSource.static.field": "source",
+    "transforms.addSource.static.value": "IoT",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "tasks.max": "2"
+  }
+}
